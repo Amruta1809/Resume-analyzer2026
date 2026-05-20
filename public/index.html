@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Analyzer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">Resume Review Studio</p>
+        <h1>Upload a resume. Benchmark it for ATS. Tighten it for the next role.</h1>
+        <p class="hero-copy">
+          Drop in a PDF or TXT resume, optionally add a target job description, and get a quick
+          ATS score, missing skill signals, and concrete improvement suggestions.
+        </p>
+      </header>
+
+      <main class="layout">
+        <section class="panel input-panel">
+          <form id="analyzer-form" class="analyzer-form">
+            <label class="field">
+              <span>Resume file</span>
+              <input id="resume-file" name="resume-file" type="file" accept=".pdf,.txt" required />
+            </label>
+
+            <label class="field">
+              <span>Target job description</span>
+              <textarea
+                id="job-description"
+                name="job-description"
+                rows="8"
+                placeholder="Paste a job description to compare against the resume."
+              ></textarea>
+            </label>
+
+            <button id="submit-button" type="submit">Analyze Resume</button>
+          </form>
+
+          <div id="status" class="status" aria-live="polite"></div>
+        </section>
+
+        <section class="panel results-panel" id="results-panel" hidden>
+          <div class="score-wrap">
+            <p class="section-label">ATS Score</p>
+            <div class="score-meter">
+              <div class="score-ring">
+                <span id="score-value">0</span>
+              </div>
+              <div>
+                <p class="score-caption">Out of 100</p>
+                <p id="score-summary" class="score-summary"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <section>
+              <p class="section-label">Skill Gaps</p>
+              <ul id="skill-gaps" class="result-list"></ul>
+            </section>
+
+            <section>
+              <p class="section-label">Suggestions</p>
+              <ul id="suggestions" class="result-list"></ul>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
